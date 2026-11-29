@@ -25,6 +25,9 @@ site/
 docs/
   DESIGN-TOKENS.md        Colours, fonts and sizes
   og-image.svg            Source of site/og-image.png
+worker/index.js           Cloudflare Worker entry: serves site/, redirects agentsquared.co, routes /api/request-access
+functions/api/            request-access.js: the site's own Request access handler (emails the team through Resend)
+wrangler.jsonc            Worker config (name, entry point, assets, observability)
 ```
 
 ## Search and link previews
@@ -53,6 +56,15 @@ Then open http://localhost:8080.
 - **Log in** links go straight to the app's `/signin`. The old `signin/` page forwards there and keeps a `?next=` path.
 
 **Release the app before the site.** The study form needs `/api/public/study-request` and the Request access form needs `/api/public/access-request`. Both only exist on the app once its `staging` is released, and the access form also needs the app's `access_requests` table.
+
+## Hosting
+
+The site is served by a Cloudflare Worker with static assets (`wrangler.jsonc`, `worker/index.js`), brought in from `main`. Deploy with `npx wrangler deploy`, or push to `main` if Cloudflare builds from this repo. The workers.dev address is off (`workers_dev: false`), and `keep_vars: true` stops deploys from deleting variables set in the Cloudflare dashboard.
+
+Two things here don't match the pages yet, and need settling before staging is released:
+
+- **Domain.** The Worker treats `www.agentsquared.co` as the main address and redirects `agentsquared.co` to it, while the pages' canonical and share tags use `agentsq.co` (TL-04, TL-14).
+- **Request access.** The Worker still routes `/api/request-access` to `functions/api/request-access.js`, which only emails the team (it needs `RESEND_API_KEY`, and optionally `RESEND_FROM` and `ACCESS_REQUEST_TO`). The form on these pages posts to the app's `/api/public/access-request` instead, which stores the request so the team can invite the client from the admin pages (J-05, J-07). Once that's agreed, the site's own handler can go.
 
 ## The sample report
 

@@ -1,11 +1,12 @@
 /*
- * AgentSq landing page behaviour.
+ * AgentSq website behaviour.
  * The page body is a static port of the Base44 build (agent-squared-hub.base44.app);
  * this file reproduces its interactions and scroll transitions without React:
  *   - category radar: reveal on 20% visibility (sweep + staggered dot pop-in),
  *     scroll parallax (+/-17px), ring hover/select, "View as" brand switch
  *   - FAQ accordion (single, collapsible, animated height)
  *   - header mobile menu (kept from the original site)
+ *   - study and request-access forms, app links
  */
 (function () {
   'use strict';
@@ -311,15 +312,26 @@
   }
 
   /* ------------------------------------------------------- study form */
-  /* Same backend as the Base44 site: its submitStudyRequest function. */
-  var STUDY_ENDPOINT = 'https://agent-squared-hub.base44.app/api/apps/6adf5536150bad5b6fba70b5/functions/submitStudyRequest';
+  /* The AgentSq app (the AI-Visibility-Dashboard repo) serves both the backend API and
+     client sign-in. Its address comes from <meta name="agentsq-api" content="https://..."> when a
+     page sets it, otherwise the production app. When the site runs on localhost, ?api=<url>
+     overrides it so the site can be tested against a local app. Study requests go to its
+     POST /api/public/study-request, which stores them and emails the team. */
+  var DEFAULT_API = 'https://app.agentsq.co';
+  function apiBase() {
+    var local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+    var param = local ? new URLSearchParams(window.location.search).get('api') : null;
+    var meta = document.querySelector('meta[name="agentsq-api"]');
+    var base = param || (meta && meta.getAttribute('content')) || DEFAULT_API;
+    return base.replace(/\/+$/, '');
+  }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var ICON_CHECK = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-8 w-8"><path d="M20 6 9 17l-5-5"></path></svg>';
   var ICON_SPIN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-loader-circle h-4 w-4 animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>';
   var BTN = 'inline-flex min-h-[48px] items-center justify-center gap-2 border-2 border-ink px-5 py-3 text-center font-mono text-[11px] uppercase leading-tight tracking-[0.14em] transition-transform duration-150 hover:-translate-y-[2px] active:translate-y-0';
 
-  /* Both forms work the same way: check the required fields in the browser, post JSON, mark the
-     fields the server rejects, and swap the form for a confirmation once it's accepted. */
+  /* Both public forms work the same way: check the required fields in the browser, post JSON to the
+     app, mark the fields the app rejects, and swap the form for a confirmation once it's accepted. */
   function initForm(config) {
     var form = document.querySelector(config.selector);
     if (!form) return;
@@ -361,13 +373,13 @@
       box.innerHTML = ICON_CHECK +
         '<h2 class="mt-5 text-2xl font-black tracking-[-0.02em]">Request received.</h2>' +
         '<p class="mt-3 max-w-md text-sm leading-relaxed text-ink/80">' + config.sentText(esc(email)) + '</p>' +
-        '<div class="mt-7 flex flex-wrap gap-3">' + config.sentLinks.map(function (l) {
-          return '<a class="' + BTN + ' bg-paper text-ink fw-shadow" href="' + l.href + '">' + l.label + '</a>';
+        '<div class="mt-7 flex flex-wrap gap-3">' + config.sentLinks.map(function (l, i) {
+          return '<a class="' + BTN + (i === 0 ? ' bg-paper text-ink' : ' bg-electric text-white') + ' fw-shadow" href="' + l.href + '">' + l.label + '</a>';
         }).join('') + '</div>';
       fixFileLinks(box);
       form.parentNode.replaceChild(box, form);
-      // The confirmation is shorter than the form; jump to it rather than leave the footer on screen.
-      box.scrollIntoView({ block: 'center', behavior: 'instant' });
+      // The confirmation is shorter than the form, so bring it into view instead of leaving the footer on screen.
+      box.scrollIntoView({ block: 'center' });
     }
 
     form.addEventListener('submit', function (e) {
@@ -383,14 +395,15 @@
 
       setSending(true);
       setFormError('');
-      fetch(config.endpoint, {
+      fetch(apiBase() + config.endpoint, {
         method: 'POST',
-        headers: Object.assign({ 'Content-Type': 'application/json' }, config.headers || {}),
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(v)
       }).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (data) {
           if (data && data.ok) { showSent(v.email); return; }
           setSending(false);
+          // The backend names the fields it rejected; mark them like the browser-side checks do.
           if (data && data.fields) {
             Object.keys(data.fields).forEach(function (n) { if (field(n)) setError(n, data.fields[n]); });
           }
@@ -406,25 +419,22 @@
   function initStudyForm() {
     initForm({
       selector: '[data-study-form]',
-      endpoint: STUDY_ENDPOINT,
-      headers: { 'X-App-Id': '6adf5536150bad5b6fba70b5', 'Base44-Functions-Version': 'prod' },
+      endpoint: '/api/public/study-request',
       fields: ['full_name', 'email', 'company', 'website', 'category', 'competitors', 'questions'],
       required: ['full_name', 'email', 'company', 'category'],
       checked: ['full_name', 'email', 'company', 'website', 'category'],
       buttonLabel: 'Request my category study',
       sentText: function (email) { return 'We will reply to ' + email + ' with the question set and the study scope before we start asking.'; },
-      sentLinks: [{ href: '../sample-report/', label: 'See a sample report' }]
+      sentLinks: [{ href: '../sample-report/', label: 'See a sample report' }, { href: '../method/', label: 'Read the method' }]
     });
   }
 
-  /* Request access (request-access/) is handled by this site itself: functions/api/request-access.js,
-     a Cloudflare Pages Function, checks the form and emails the team. Nothing goes to the app. */
-  var ACCESS_ENDPOINT = '/api/request-access';
-
+  /* Request access (request-access/) posts to the app's POST /api/public/access-request, which
+     stores the request and emails the team. Accounts are still issued by the team. */
   function initAccessForm() {
     initForm({
       selector: '[data-access-form]',
-      endpoint: ACCESS_ENDPOINT,
+      endpoint: '/api/public/access-request',
       fields: ['full_name', 'email', 'company', 'website', 'note'],
       required: ['full_name', 'email', 'company'],
       checked: ['full_name', 'email', 'company', 'website'],
@@ -432,6 +442,20 @@
       sentText: function (email) { return 'We will reply to ' + email + ' with next steps. Once your workspace is set up, we send the details you sign in with.'; },
       sentLinks: [{ href: '../', label: 'Back to home' }]
     });
+  }
+
+  /* ------------------------------------------------------- sign in */
+  /* Sign-in lives on the app (its session cookie belongs to the app's domain), so links marked
+     data-app-link point at the configured app, and the old /signin/ page forwards there,
+     keeping a same-site ?next= path so the app returns people where they were going. */
+  function initAppLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-app-link]'), function (a) {
+      a.setAttribute('href', apiBase() + a.getAttribute('data-app-link'));
+    });
+    if (!document.querySelector('[data-signin-redirect]')) return;
+    var next = new URLSearchParams(window.location.search).get('next');
+    var safe = next && next.charAt(0) === '/' && next.charAt(1) !== '/' && next.charAt(1) !== '\\';
+    window.location.replace(apiBase() + '/signin' + (safe ? '?next=' + encodeURIComponent(next) : ''));
   }
 
   /* Opened straight from disk (file://), folder links would show a directory listing; point them at index.html. */
@@ -455,6 +479,7 @@
   initAccordion();
   initStudyForm();
   initAccessForm();
+  initAppLinks();
   initYear();
   fixFileLinks();
 })();

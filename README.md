@@ -1,56 +1,75 @@
 # AgentSq marketing site
 
-A static site served by a Cloudflare Worker, with one backend route for the Request access form.
+The public website for AgentSq (agentsq.co): a static site built on the Base44 design (https://agent-squared-hub.base44.app/). The home page, menu and footer follow Josh's website copy (Nov 2026): the menu is Home · Sign in · Request access, and the footer is AgentSq · Home · Sign in · Request access.
 
-## What is in this repo
+The client app, sign-in and backend API live in the AI-Visibility-Dashboard repo (app.agentsq.co). This site calls that app for three things only: study requests, access requests and sign-in.
+
+## What's here
 
 ```
-site/                  The site: index.html, study/, sample-report/, request-access/, method/ (not in the nav),
-                       assets/ (compiled CSS, nav CSS, agent-squared.js). Paths are relative, so it also works
-                       from a sub-folder or opened straight from disk.
-worker/index.js        Worker entry: serves site/ and routes /api/request-access.
-functions/api/         request-access.js: validates the form and emails the team through Resend.
-wrangler.jsonc         Worker config (name, entry point, assets).
-data/study.json        Example of the data a study report renders (see docs/DATA-CONTRACT.md).
-docs/                  HANDOFF.md, DATA-CONTRACT.md, RADARS.md, DESIGN-TOKENS.md.
+site/
+  index.html              Home (Josh's copy)
+  method/                 How a study works            } not linked from the menu or footer since Josh's copy;
+  sample-report/          The anonymized 9 Oct sample  } still reachable by URL until we decide whether to
+  study/                  The category study form      } remove them (J-02)
+  request-access/         The Request access form
+  signin/                 Forwards to the app's sign-in page
+  icon.svg
+  og-image.png            The image shown when a link to the site is shared (1200x630)
+  robots.txt, sitemap.xml For search engines; the sitemap lists the pages in the menu
+  assets/
+    agent-squared.css     Base44's compiled Tailwind styles (generated, don't edit by hand)
+    site-header.css       The nav bar, with the design-token colours
+    agent-squared.js      Radar reveal and parallax, View-as switch, FAQ accordion, mobile menu,
+                          study and request-access forms, app links
+docs/
+  DESIGN-TOKENS.md        Colours, fonts and sizes
+  og-image.svg            Source of site/og-image.png
+worker/index.js           Cloudflare Worker entry: serves site/, redirects agentsquared.co, routes /api/request-access
+functions/api/            request-access.js: the site's own Request access handler (emails the team through Resend)
+wrangler.jsonc            Worker config (name, entry point, assets, observability)
 ```
 
-There is no build step. Edit the files in `site/` directly; the nav and footer are repeated in each page. The
-`/study` form posts to the same backend as Base44, its `submitStudyRequest` function. Log in links go to
-`https://agentsq.co/signin`; the site has no sign-in page of its own.
+## Search and link previews
 
-## Request access
+Every page has a canonical URL, Open Graph tags and a Twitter card pointing at `https://agentsq.co`. These are the only absolute URLs in the site, so a staging copy shares links to production. `signin/` is marked `noindex` because it only forwards to the app. To change the share image, edit `docs/og-image.svg` and run `rsvg-convert -w 1200 -h 630 docs/og-image.svg -o site/og-image.png`.
 
-Every "Request access" button (header, mobile menu, home page, footer) opens `site/request-access/`. Its form posts
-to `/api/request-access`, which this repo handles itself: `functions/api/request-access.js` checks the form and emails
-the team through Resend. [`worker/index.js`](worker/index.js) serves `site/` and routes `/api/*` to it, as configured
-in [`wrangler.jsonc`](wrangler.jsonc). Nothing is sent to the AgentSq app, and nothing is stored; the request lives in
-the team's inbox.
+All paths are relative, so the site works from a domain root, a sub-folder, or opened straight from disk. There is no build step.
 
-Hosting it needs a **Cloudflare Workers** project on this repo (build command: none, deploy command:
-`npx wrangler deploy`) with these settings under *Settings > Variables and secrets*. The Worker name in
-`wrangler.jsonc` (`agent-squared-website`) must match the project's name in Cloudflare. A Cloudflare Pages project
-also works: it serves `site/` and picks up `functions/` on its own.
+## Run it
 
-| Name | Required | What |
-|---|---|---|
-| `RESEND_API_KEY` | yes (secret) | Resend API key |
-| `RESEND_FROM` | no | Sender on a domain verified in Resend. Default `AgentSq <notifications@app.agentsq.co>` |
-| `ACCESS_REQUEST_TO` | no | Comma-separated recipients. Default robley@, elizabeth@, tal@ and josh@frameworks.social |
+```bash
+cd site
+python3 -m http.server 8080
+```
 
-The function refuses posts from other sites and gives bots that fill the hidden `trap` field a fake success. It has
-no rate limit of its own; add a Cloudflare rate-limiting rule on `/api/request-access` if spam gets through.
+Then open http://localhost:8080.
 
-To run the site with the backend locally, create `.dev.vars` (git-ignored) with `RESEND_API_KEY=...` and run
-`npx wrangler dev --port 8788`. Without `ACCESS_REQUEST_TO`, a test submission emails the whole team. A plain static
-server (`python -m http.server 8080 --directory site`) serves the pages, but the form then has no
-`/api/request-access` to post to.
+## Talking to the app
 
-Deploy with `npx wrangler deploy`, or push to `main` if Cloudflare builds from this repo.
+- **The app address** defaults to `https://app.agentsq.co`.
+  - A page can set its own with `<meta name="agentsq-api" content="https://...">`, for example for a staging app.
+  - On localhost, `?api=http://localhost:3100` points the page at a local app.
+- **The study form** (`study/`) posts to the app's `POST /api/public/study-request`. The request is stored and emailed to the team.
+  - **Accepted sites:** the app only accepts requests from agentsq.co, www.agentsq.co and localhost, unless its `PUBLIC_SITE_ORIGINS` setting says otherwise.
+- **The Request access form** (`request-access/`) posts to the app's `POST /api/public/access-request`, with the same accepted sites. The request is stored and emailed to the team; accounts are still set up by the team. Every page links to it from the header, the mobile menu and the footer.
+- **Log in** links go straight to the app's `/signin`. The old `signin/` page forwards there and keeps a `?next=` path.
 
-The site lives at `https://www.agentsquared.co`, attached as a custom domain on the Worker (Settings > Domains & Routes).
-`agentsquared.co` is also attached and the Worker redirects it to the www address. The workers.dev address is
-turned off (`workers_dev: false`), and `keep_vars: true` stops deploys from deleting variables set in the dashboard.
-Add `RESEND_API_KEY` as a **Secret**, not a plain variable.
+**Release the app before the site.** The study form needs `/api/public/study-request` and the Request access form needs `/api/public/access-request`. Both only exist on the app once its `staging` is released, and the access form also needs the app's `access_requests` table.
 
-See `docs/HANDOFF.md` for how the site works and what a production build would need.
+## Hosting
+
+The site is served by a Cloudflare Worker with static assets (`wrangler.jsonc`, `worker/index.js`), brought in from `main`. Deploy with `npx wrangler deploy`, or push to `main` if Cloudflare builds from this repo. The workers.dev address is off (`workers_dev: false`), and `keep_vars: true` stops deploys from deleting variables set in the Cloudflare dashboard.
+
+Two things here don't match the pages yet, and need settling before staging is released:
+
+- **Domain.** The Worker treats `www.agentsquared.co` as the main address and redirects `agentsquared.co` to it, while the pages' canonical and share tags use `agentsq.co` (TL-04, TL-14).
+- **Request access.** The Worker still routes `/api/request-access` to `functions/api/request-access.js`, which only emails the team (it needs `RESEND_API_KEY`, and optionally `RESEND_FROM` and `ACCESS_REQUEST_TO`). The form on these pages posts to the app's `/api/public/access-request` instead, which stores the request so the team can invite the client from the admin pages (J-05, J-07). Once that's agreed, the site's own handler can go.
+
+## The sample report
+
+The sample report's figures are a fixed, anonymized snapshot of the 9 October study: 148 sessions, with the brand shown as "Brand X". The home page's one figure ("considered in 71% of video API sessions, installed in none") comes from Josh's copy and is to be replaced with a measured install figure (J-11, J-12). They're written into the HTML on purpose, so the published claims don't change when the study data does. The app's `GET /api/public/sample` serves live figures if that's ever wanted.
+
+## History
+
+Earlier versions of this repo held a compiled Next.js export (`site/next/`), a radar layer appended to it (`radar-layer/`, `tools/build.py`) and its data file (`data/study.json`). The Base44 port replaced all of that. They were removed in T-22 and remain in git history.

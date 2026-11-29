@@ -11,6 +11,8 @@ site/                  The site: index.html, study/, sample-report/, request-acc
 worker/index.js        Worker entry: serves site/ and routes /api/request-access.
 functions/api/         request-access.js: validates the form and emails the team through Resend.
 wrangler.jsonc         Worker config (name, entry point, assets).
+docs/og-image.svg      Source of site/og-image.png, the image shown when a link is shared.
+                       Rebuild: rsvg-convert -w 1200 -h 630 docs/og-image.svg -o site/og-image.png
 data/study.json        Example of the data a study report renders (see docs/DATA-CONTRACT.md).
 docs/                  HANDOFF.md, DATA-CONTRACT.md, RADARS.md, DESIGN-TOKENS.md.
 ```

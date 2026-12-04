@@ -111,7 +111,7 @@ ${row("Website", website)}
 </td></tr></table>
 <p style="margin:18px 0 0;font-family:${MAIL.sans};font-size:13px;line-height:1.5;color:${MAIL.muted}">Or just reply to this email. It goes straight to ${escapeHtml(email)}.</p>
 </td></tr>
-<tr><td style="padding:14px 28px;border-top:2px solid ${MAIL.ink};font-family:${MAIL.mono};font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:${MAIL.muted}">AgentSq &middot; a Frameworks product</td></tr>
+<tr><td style="padding:14px 28px;border-top:2px solid ${MAIL.ink};font-family:${MAIL.mono};font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:${MAIL.muted}">AgentSq &middot; access request</td></tr>
 </table>
 </td></tr></table>
 </body></html>`;

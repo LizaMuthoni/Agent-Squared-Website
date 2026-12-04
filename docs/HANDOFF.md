@@ -8,7 +8,7 @@
   Every page loads only `assets/agent-squared.css` (compiled styles), `assets/site-header.css` (the nav) and
   `assets/agent-squared.js` (radar reveal and parallax, View-as switch, FAQ accordion, mobile menu, the forms).
 - **Nav and footer:** the same markup is repeated in each page. Change it in every `index.html`. Log in points to
-  `https://agentsq.co/signin`; the site has no sign-in page of its own.
+  `https://app.agentsq.co/signin`; the site has no sign-in page of its own.
 - **Backend:** `worker/index.js` serves `site/` and routes `/api/request-access` to
   `functions/api/request-access.js`, which checks the form and emails the team through Resend. Settings and
   deployment are in the README.
@@ -46,4 +46,4 @@ on the page only ever mean the three phrasings of a question.
 
 ## 4. Open items
 
-- Login goes to the AgentSq app (`https://agentsq.co/signin`). Pricing is not on the site.
+- Login goes to the AgentSq app (`https://app.agentsq.co/signin`). Pricing is not on the site.

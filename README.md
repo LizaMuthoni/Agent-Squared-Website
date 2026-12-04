@@ -19,7 +19,7 @@ docs/                  HANDOFF.md, DATA-CONTRACT.md, RADARS.md, DESIGN-TOKENS.md
 
 There is no build step. Edit the files in `site/` directly; the nav and footer are repeated in each page. The
 `/study` form posts to the same backend as Base44, its `submitStudyRequest` function. Log in links go to
-`https://agentsq.co/signin`; the site has no sign-in page of its own.
+`https://app.agentsq.co/signin`; the site has no sign-in page of its own.
 
 ## Request access
 
@@ -50,8 +50,9 @@ server (`python -m http.server 8080 --directory site`) serves the pages, but the
 
 Deploy with `npx wrangler deploy`, or push to `main` if Cloudflare builds from this repo.
 
-The site lives at `https://www.agentsquared.co`, attached as a custom domain on the Worker (Settings > Domains & Routes).
-`agentsquared.co` is also attached and the Worker redirects it to the www address. The workers.dev address is
+The site lives at `https://agentsq.co`, attached as a custom domain on the Worker (Settings > Domains & Routes).
+`www.agentsq.co` is also attached and the Worker redirects it to the bare address. The app lives on a separate
+project at `app.agentsq.co`. The workers.dev address is
 turned off (`workers_dev: false`), and `keep_vars: true` stops deploys from deleting variables set in the dashboard.
 Add `RESEND_API_KEY` as a **Secret**, not a plain variable.
 

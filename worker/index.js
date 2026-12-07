@@ -12,6 +12,10 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const { pathname } = url;
+    // Request access is handled by the app; old links to the site's own page go there.
+    if (pathname === "/request-access" || pathname === "/request-access/") {
+      return Response.redirect(`https://app.agentsq.co/request-access${url.search}`, 301);
+    }
     if (pathname === "/api/request-access") {
       return request.method === "POST" ? requestAccessPost({ request, env }) : requestAccessAny();
     }

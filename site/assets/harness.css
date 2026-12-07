@@ -1,0 +1,53 @@
+/* Home, "How we're different": the Claude Code session replay under the four cards (TL-21).
+   The transcript is plain HTML, so it reads without JavaScript; agent-squared.js only plays it
+   (types the prompt, then shows each step) and leaves it static under prefers-reduced-motion.
+   Colours are the design tokens from docs/DESIGN-TOKENS.md. */
+.harness{--hr-ink:#111;--hr-text:#e9e9f0;--hr-out:#b9b9c6;--hr-dim:#8a8a96;--hr-rule:#2a2a30;--hr-signal:#6cfcfc;--hr-electric:#8f91ff;--hr-high:#e3a33a;
+  display:grid;gap:24px;align-items:start;margin-top:48px}
+.harness__note{margin-top:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:#55555f}
+@media (min-width:1024px){
+  .harness{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+}
+
+.harness__term{position:relative;margin:0;border:2px solid var(--hr-ink);background:var(--hr-ink);box-shadow:6px 6px 0 var(--hr-ink);color:var(--hr-text);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;line-height:1.6}
+.harness__bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--hr-rule);color:var(--hr-dim);font-size:11px}
+.harness__dots{display:flex;gap:6px}
+.harness__dots i{display:block;width:8px;height:8px;border-radius:50%;background:#3a3a42}
+.harness__body{padding:16px 16px 20px}
+.harness__body p{margin:0}
+.harness__body b{font-weight:500;color:#fff}
+.harness__prompt{display:flex;gap:1ch;color:#fff}
+.harness__caret{color:var(--hr-signal)}
+.harness__call{margin-top:14px}
+.harness__dot{color:var(--hr-electric)}
+.harness__dot--ok{color:var(--hr-signal)}
+.harness__arg{color:var(--hr-dim)}
+.harness__out{padding-left:2ch;color:var(--hr-out)}
+.harness__stats{display:flex;flex-wrap:wrap;gap:0 20px}
+.harness__stats b{color:var(--hr-signal)}
+.harness__fixes{margin:0;padding-left:2ch;list-style:none;counter-reset:fix}
+.harness__fixes li{display:flex;justify-content:space-between;gap:12px;counter-increment:fix}
+.harness__fixes li span{padding-left:3ch;text-indent:-3ch}
+.harness__fixes li span::before{content:counter(fix) "  ";color:var(--hr-dim);white-space:pre}
+.harness__fixes em{flex-shrink:0;font-style:normal;text-transform:uppercase;letter-spacing:.08em;font-size:10px;line-height:19px;color:var(--hr-dim)}
+.harness__fixes li:nth-child(-n+2) em{color:var(--hr-high)}
+.harness__reply{margin-top:14px !important;padding-left:12px;border-left:2px solid var(--hr-signal);color:#fff}
+.harness__replay{display:block;margin:0 16px 16px auto;padding:6px 10px;border:1px solid #3a3a42;background:transparent;color:var(--hr-text);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.harness__replay:hover{border-color:var(--hr-signal)}
+.harness__replay[hidden]{display:none}
+@media (min-width:640px){
+  .harness__term{font-size:13px}
+  .harness__body{padding:20px 22px 24px}
+}
+
+/* Playback (set by agent-squared.js): the full prompt stays in place, hidden, so the box keeps its size
+   while the typed copy is drawn over it. */
+.harness__typed-wrap{position:relative;flex:1;min-width:0}
+.harness__ghost{visibility:hidden}
+.harness__typed{position:absolute;top:0;left:0;right:0}
+.harness__term.is-typing .harness__typed::after{content:"";display:inline-block;width:.55em;height:1.15em;margin-left:1px;vertical-align:-.2em;background:var(--hr-signal);animation:harness-blink 1s steps(1) infinite}
+.harness__term.is-armed [data-step]{opacity:0;transform:translateY(4px);transition:opacity .35s ease-out,transform .35s ease-out}
+.harness__term.is-armed [data-step].is-shown{opacity:1;transform:none}
+@keyframes harness-blink{50%{opacity:0}}

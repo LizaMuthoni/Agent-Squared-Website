@@ -20,6 +20,7 @@ site/
   assets/
     agent-squared.css     Base44's compiled Tailwind styles (generated, don't edit by hand)
     site-header.css       The nav bar, with the design-token colours
+    harness.css           The Claude Code session replay on the home page (TL-21)
     agent-squared.js      Radar reveal and parallax, View-as switch, FAQ accordion, mobile menu,
                           study and request-access forms, app links
 docs/

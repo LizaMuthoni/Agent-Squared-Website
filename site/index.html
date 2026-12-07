@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/agent-squared.css">
 <link rel="stylesheet" href="assets/site-header.css">
+<link rel="stylesheet" href="assets/harness.css">
 <!-- Apollo website visitor tracker (AN-01, requested by Andy) -->
 <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6abcd645520f200018e67e6e"})},document.head.appendChild(o)}initApollo();</script>
 </head>
@@ -90,6 +91,45 @@
 <p class="mt-3 text-sm leading-relaxed text-ink/70">AI search visibility comes with it, at no extra cost.</p>
 </li>
 </ul>
+<div class="harness">
+<div class="harness__intro">
+<p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">See it run</p>
+<h3 class="mt-3 text-xl font-black tracking-[-0.01em]">AgentSq inside Claude Code</h3>
+<p class="mt-3 text-sm leading-relaxed text-ink/70">A developer asks in Claude Code. Claude calls AgentSq's tools for where you're installed and what to fix, then starts the fix in your repo. Every draft waits for a person to approve it in AgentSq.</p>
+<p class="harness__note">Example session with sample data.</p>
+</div>
+<figure class="harness__term" data-harness>
+<div class="harness__bar"><span class="harness__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>claude · ~/brand-x-docs</span></div>
+<div class="harness__body">
+<p class="harness__prompt" data-step><span class="harness__caret" aria-hidden="true">&gt;</span> <span data-type>Use AgentSq to check how coding agents treat us, then start on the top fix.</span></p>
+<div class="harness__call" data-step>
+<p><span class="harness__dot" aria-hidden="true">●</span> agentsq · <b>get_visibility_overview</b></p>
+<p class="harness__out">Brand X · 3 builds · 3 coding agents</p>
+<p class="harness__out harness__stats"><span>Installed <b>18%</b></span><span>Considered <b>46%</b></span><span>Missing <b>36%</b></span></p>
+</div>
+<div class="harness__call" data-step>
+<p><span class="harness__dot" aria-hidden="true">●</span> agentsq · <b>list_fixes</b> <span class="harness__arg">status: open</span></p>
+<ol class="harness__out harness__fixes">
+<li><span>Quick start has no copy-paste install step</span><em>high</em></li>
+<li><span>No MCP server listed in the docs</span><em>high</em></li>
+<li><span>Error pages don't say how to fix the error</span><em>medium</em></li>
+</ol>
+</div>
+<div class="harness__call" data-step>
+<p><span class="harness__dot" aria-hidden="true">●</span> agentsq · <b>get_fix_handoff</b> <span class="harness__arg">fix: 1</span></p>
+<p class="harness__out">Evidence: in 9 of 12 lost builds the agent read the quick start, then installed Vendor A.</p>
+<p class="harness__out">Done when: one command installs the SDK and the first call runs.</p>
+</div>
+<p class="harness__reply" data-step>Agents read your quick start but leave without an install command. I'll add the install step to the docs and send it back to AgentSq as a draft.</p>
+<div class="harness__call" data-step>
+<p><span class="harness__dot harness__dot--ok" aria-hidden="true">●</span> agentsq · <b>submit_fix_result</b> <span class="harness__arg">kind: draft</span></p>
+<p class="harness__out">Saved as a draft on fix 1 · waiting for approval in AgentSq</p>
+</div>
+</div>
+<button type="button" class="harness__replay" data-harness-replay hidden>Replay</button>
+<figcaption class="sr-only">Example Claude Code session: a developer asks Claude to check Brand X with AgentSq; Claude calls get_visibility_overview, list_fixes, get_fix_handoff and submit_fix_result.</figcaption>
+</figure>
+</div>
 </div>
 </section>
 <section class="border-b-2 border-ink bg-paper">

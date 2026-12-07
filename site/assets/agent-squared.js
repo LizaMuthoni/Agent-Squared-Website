@@ -387,6 +387,7 @@
       if (field('trap').value) return;
       var v = {};
       config.fields.forEach(function (n) { v[n] = field(n).value; });
+      if (config.prepare) config.prepare(v, field);
       var errors = {};
       config.required.forEach(function (n) { if (!v[n].trim()) errors[n] = 'Required'; });
       if (v.email.trim() && !EMAIL_RE.test(v.email.trim())) errors.email = 'Enter a valid email address';
@@ -439,9 +440,22 @@
       required: ['full_name', 'email', 'company'],
       checked: ['full_name', 'email', 'company', 'website'],
       buttonLabel: 'Request access',
+      // The app's access-request API has no sample-report field, so the choice travels at the start of the note.
+      prepare: function (v, field) {
+        var box = field('sample_report');
+        if (box && box.checked) v.note = 'Sample report requested.' + (v.note.trim() ? '\n\n' + v.note : '');
+      },
       sentText: function (email) { return 'We will reply to ' + email + ' with next steps. Once your workspace is set up, we send the details you sign in with.'; },
       sentLinks: [{ href: '../', label: 'Back to home' }]
     });
+    // "Get a sample report" links here with ?want=sample-report: tick the box and say so in the heading.
+    var form = document.querySelector('[data-access-form]');
+    if (form && new URLSearchParams(window.location.search).get('want') === 'sample-report') {
+      if (form.elements.sample_report) form.elements.sample_report.checked = true;
+      var eyebrow = document.querySelector('[data-access-eyebrow]'), title = document.querySelector('[data-access-title]');
+      if (eyebrow) eyebrow.textContent = 'Get a sample report';
+      if (title) title.textContent = 'Get your sample report.';
+    }
   }
 
   /* ------------------------------------------------------- sign in */

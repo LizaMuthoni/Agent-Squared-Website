@@ -21,11 +21,11 @@
     { key: 'video', label: 'VIDEO API' }
   ];
   var RINGS = [
-    { key: 'first', short: 'PICKED FIRST', title: 'Picked first', band: [0, 125], dot: [62, 116], dotFill: '#111111', dotStroke: '#111111', swatch: '#111111' },
-    { key: 'second', short: 'NAMED 2ND', title: 'Named 2nd', band: [125, 250], dot: [146, 242], dotFill: '#5D5FEF', dotStroke: '#111111', swatch: '#5D5FEF' },
-    { key: 'third', short: 'NAMED 3RD', title: 'Named 3rd', band: [250, 375], dot: [268, 366], dotFill: '#6CFCFC', dotStroke: '#111111', swatch: '#6CFCFC' },
-    { key: 'fourth', short: 'NAMED 4TH+', title: 'Named 4th or lower', band: [375, 500], dot: [392, 490], dotFill: '#FCFCFF', dotStroke: '#111111', swatch: '#FCFCFF' },
-    { key: 'notseen', short: 'NOT SEEN', title: 'Not seen', band: [500, 585], dot: [518, 578], dotFill: 'none', dotStroke: '#111111', swatch: 'none' }
+    { key: 'first', short: 'INSTALLED', title: 'Installed', band: [0, 125], dot: [62, 116], dotFill: '#111111', dotStroke: '#111111', swatch: '#111111' },
+    { key: 'second', short: 'CONSIDERED 2ND', title: 'Considered 2nd', band: [125, 250], dot: [146, 242], dotFill: '#5D5FEF', dotStroke: '#111111', swatch: '#5D5FEF' },
+    { key: 'third', short: 'CONSIDERED 3RD', title: 'Considered 3rd', band: [250, 375], dot: [268, 366], dotFill: '#6CFCFC', dotStroke: '#111111', swatch: '#6CFCFC' },
+    { key: 'fourth', short: 'CONSIDERED 4TH+', title: 'Considered 4th or lower', band: [375, 500], dot: [392, 490], dotFill: '#FCFCFF', dotStroke: '#111111', swatch: '#FCFCFF' },
+    { key: 'notseen', short: 'NOT CONSIDERED', title: 'Not considered', band: [500, 585], dot: [518, 578], dotFill: 'none', dotStroke: '#111111', swatch: 'none' }
   ];
   var STUDY = {
     label: 'Sample study', date: 'Oct 9', sessions: 148,
@@ -146,7 +146,7 @@
         return '<g opacity="1" data-ring="' + d.ring + '"><circle cx="' + d.x + '" cy="' + d.y + '" r="' + DOT_R[d.ring] + '" fill="' + ring.dotFill + '" stroke="' + ring.dotStroke + '" stroke-width="' + (d.ring === 'notseen' ? 1.6 : 0.9) + '"' + anim + '></circle></g>';
       }).join('');
       old.parentNode.replaceChild(g, old);
-      svg.setAttribute('aria-label', 'Agent decision radar with ' + dots.length + ' sessions. One dot per session: the centre is picked first, outer rings are named lower, outside the rim is never named.');
+      svg.setAttribute('aria-label', 'Agent decision radar with ' + dots.length + ' sessions. One dot per session: the centre is installed, outer rings are considered lower, outside the rim is never considered.');
       applyRing();
     }
 
@@ -180,7 +180,7 @@
       });
       q('[data-cat]').forEach(function (p) {
         var v = (b.matrix[p.getAttribute('data-cat')] || [])[0] || 0;
-        p.innerHTML = v + '<span class="ml-1.5 font-mono text-[9px] font-normal uppercase tracking-[0.1em] text-ink/50">picked first</span>';
+        p.innerHTML = v + '<span class="ml-1.5 font-mono text-[9px] font-normal uppercase tracking-[0.1em] text-ink/50">installed</span>';
       });
       root.querySelector('[data-brand-note]').textContent = b.label + ', ' + b.note;
       renderDots();

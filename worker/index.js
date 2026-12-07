@@ -16,6 +16,10 @@ export default {
     if (pathname === "/request-access" || pathname === "/request-access/") {
       return Response.redirect(`https://app.agentsq.co/request-access${url.search}`, 301);
     }
+    // Method, Sample report and Study were removed (J-02); old links land on the home page.
+    if (/^\/(method|sample-report|study)(\/.*)?$/.test(pathname)) {
+      return Response.redirect(`${url.origin}/`, 301);
+    }
     if (pathname === "/api/request-access") {
       return request.method === "POST" ? requestAccessPost({ request, env }) : requestAccessAny();
     }

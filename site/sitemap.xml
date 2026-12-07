@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The pages linked from the menu (Josh's copy). Method, Sample report and /study are left out while J-02 decides their fate. -->
+<!-- The pages linked from the menu (Josh's copy). Method, Sample report and Study were removed (J-02). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://agentsq.co/</loc></url>
   <url><loc>https://app.agentsq.co/request-access/</loc></url>

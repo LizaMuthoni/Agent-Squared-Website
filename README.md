@@ -9,9 +9,6 @@ The client app, sign-in and backend API live in the AI-Visibility-Dashboard repo
 ```
 site/
   index.html              Home (Josh's copy)
-  method/                 How a study works            } not linked from the menu or footer since Josh's copy;
-  sample-report/          The anonymized 9 Oct sample  } still reachable by URL until we decide whether to
-  study/                  The category study form      } remove them (J-02)
   request-access/         The Request access form
   signin/                 Forwards to the app's sign-in page
   icon.svg
@@ -26,7 +23,7 @@ site/
 docs/
   DESIGN-TOKENS.md        Colours, fonts and sizes
   og-image.svg            Source of site/og-image.png
-worker/index.js           Cloudflare Worker entry: serves site/, redirects agentsquared.co, routes /api/request-access
+worker/index.js           Cloudflare Worker entry: serves site/, redirects agentsquared.co and the removed pages, routes /api/request-access
 functions/api/            request-access.js: the site's own Request access handler (emails the team through Resend)
 wrangler.jsonc            Worker config (name, entry point, assets, observability)
 ```
@@ -51,12 +48,10 @@ Then open http://localhost:8080.
 - **The app address** defaults to `https://app.agentsq.co`.
   - A page can set its own with `<meta name="agentsq-api" content="https://...">`, for example for a staging app.
   - On localhost, `?api=http://localhost:3100` points the page at a local app.
-- **The study form** (`study/`) posts to the app's `POST /api/public/study-request`. The request is stored and emailed to the team.
-  - **Accepted sites:** the app only accepts requests from agentsq.co, www.agentsq.co and localhost, unless its `PUBLIC_SITE_ORIGINS` setting says otherwise.
-- **The Request access form** (`request-access/`) posts to the app's `POST /api/public/access-request`, with the same accepted sites. The request is stored and emailed to the team; accounts are still set up by the team. Every page links to it from the header, the mobile menu and the footer.
+- **The Request access form** (`request-access/`) posts to the app's `POST /api/public/access-request`. The app only accepts requests from agentsq.co, www.agentsq.co and localhost, unless its `PUBLIC_SITE_ORIGINS` setting says otherwise. The request is stored and emailed to the team; accounts are still set up by the team. Every page links to it from the header, the mobile menu and the footer.
 - **Log in** links go straight to the app's `/signin`. The old `signin/` page forwards there and keeps a `?next=` path.
 
-**Release the app before the site.** The study form needs `/api/public/study-request` and the Request access form needs `/api/public/access-request`. Both only exist on the app once its `staging` is released, and the access form also needs the app's `access_requests` table.
+**Release the app before the site.** The Request access form needs the app's `/api/public/access-request` and its `access_requests` table.
 
 ## Hosting
 
@@ -67,9 +62,11 @@ Two things here don't match the pages yet, and need settling before staging is r
 - **Domain.** The Worker treats `www.agentsquared.co` as the main address and redirects `agentsquared.co` to it, while the pages' canonical and share tags use `agentsq.co` (TL-04, TL-14).
 - **Request access.** The Worker still routes `/api/request-access` to `functions/api/request-access.js`, which only emails the team (it needs `RESEND_API_KEY`, and optionally `RESEND_FROM` and `ACCESS_REQUEST_TO`). The form on these pages posts to the app's `/api/public/access-request` instead, which stores the request so the team can invite the client from the admin pages (J-05, J-07). Once that's agreed, the site's own handler can go.
 
-## The sample report
+## Removed pages
 
-The sample report's figures are a fixed, anonymized snapshot of the 9 October study: 148 sessions, with the brand shown as "Brand X". The home page's one figure ("considered in 71% of video API sessions, installed in none") comes from Josh's copy and is to be replaced with a measured install figure (J-11, J-12). They're written into the HTML on purpose, so the published claims don't change when the study data does. The app's `GET /api/public/sample` serves live figures if that's ever wanted.
+Method, Sample report and the Study form were removed in J-02 (Tal's go-ahead, 7 Dec); the Worker sends their old URLs to the home page. They remain in git history. "Get a sample report" now opens the app's Request access page with the sample report box ticked.
+
+The home page's one figure ("considered in 71% of video API sessions, and planned to install it in none") is labelled as an early test until a measured install figure replaces it (J-01, J-11, J-12).
 
 ## History
 

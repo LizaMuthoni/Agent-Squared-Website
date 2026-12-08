@@ -2,7 +2,7 @@
    The transcript is plain HTML, so it reads without JavaScript; agent-squared.js only plays it
    (types the prompt, then shows each step) and leaves it static under prefers-reduced-motion.
    Colours are the design tokens from docs/DESIGN-TOKENS.md. */
-.harness{--hr-ink:#111;--hr-text:#e9e9f0;--hr-out:#b9b9c6;--hr-dim:#8a8a96;--hr-rule:#2a2a30;--hr-signal:#6cfcfc;--hr-electric:#8f91ff;--hr-high:#e3a33a;
+.harness{--hr-ink:#2b2a2e;--hr-text:#e9e9f0;--hr-out:#b9b9c6;--hr-dim:#8a8a96;--hr-rule:#2a2a30;--hr-signal:#8dc7c0;--hr-electric:#8f91ff;--hr-high:#e3a33a;
   display:grid;gap:24px;align-items:start;margin-top:48px}
 .harness__note{margin-top:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:#55555f}
 @media (min-width:1024px){

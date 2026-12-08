@@ -22,11 +22,11 @@
     { key: 'video', label: 'VIDEO API' }
   ];
   var RINGS = [
-    { key: 'first', short: 'INSTALLED', title: 'Installed', band: [0, 125], dot: [62, 116], dotFill: '#111111', dotStroke: '#111111', swatch: '#111111' },
-    { key: 'second', short: 'CONSIDERED 2ND', title: 'Considered 2nd', band: [125, 250], dot: [146, 242], dotFill: '#5D5FEF', dotStroke: '#111111', swatch: '#5D5FEF' },
-    { key: 'third', short: 'CONSIDERED 3RD', title: 'Considered 3rd', band: [250, 375], dot: [268, 366], dotFill: '#6CFCFC', dotStroke: '#111111', swatch: '#6CFCFC' },
-    { key: 'fourth', short: 'CONSIDERED 4TH+', title: 'Considered 4th or lower', band: [375, 500], dot: [392, 490], dotFill: '#FCFCFF', dotStroke: '#111111', swatch: '#FCFCFF' },
-    { key: 'notseen', short: 'NOT CONSIDERED', title: 'Not considered', band: [500, 585], dot: [518, 578], dotFill: 'none', dotStroke: '#111111', swatch: 'none' }
+    { key: 'first', short: 'INSTALLED', title: 'Installed', band: [0, 125], dot: [62, 116], dotFill: '#2b2a26', dotStroke: '#2b2a26', swatch: '#2b2a26' },
+    { key: 'second', short: 'CONSIDERED 2ND', title: 'Considered 2nd', band: [125, 250], dot: [146, 242], dotFill: '#5D5FEF', dotStroke: '#2b2a26', swatch: '#5D5FEF' },
+    { key: 'third', short: 'CONSIDERED 3RD', title: 'Considered 3rd', band: [250, 375], dot: [268, 366], dotFill: '#8DC7C0', dotStroke: '#2b2a26', swatch: '#8DC7C0' },
+    { key: 'fourth', short: 'CONSIDERED 4TH+', title: 'Considered 4th or lower', band: [375, 500], dot: [392, 490], dotFill: '#F0E8D5', dotStroke: '#2b2a26', swatch: '#F0E8D5' },
+    { key: 'notseen', short: 'NOT CONSIDERED', title: 'Not considered', band: [500, 585], dot: [518, 578], dotFill: 'none', dotStroke: '#2b2a26', swatch: 'none' }
   ];
   var STUDY = {
     label: 'Sample study', date: 'Oct 9', sessions: 148,
@@ -87,21 +87,21 @@
     RINGS.forEach(function (r) { s += '<circle r="' + mid(r) + '" fill="none" stroke="' + BAND_FILL[r.key] + '" stroke-width="' + (r.band[1] - r.band[0]) + '"></circle>'; });
     for (var k = 0; k < 36; k += 1) {
       var a = k * 10 - 90, p1 = polar(rim, a), p2 = polar(rim + 11, a);
-      s += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#111111" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
+      s += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#2b2a26" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
     }
-    CATS.forEach(function (c, i) { var p = polar(rim, slice(i).start); s += '<line x1="0" y1="0" x2="' + p.x + '" y2="' + p.y + '" stroke="#111111" stroke-opacity="0.12" stroke-width="1" vector-effect="non-scaling-stroke"></line>'; });
-    RINGS.forEach(function (r) { s += '<circle r="' + r.band[1] + '" fill="none" stroke="#111111" stroke-opacity="' + GRID_OPACITY[r.key] + '" stroke-width="' + (r.key === 'notseen' ? 1.6 : 1) + '" vector-effect="non-scaling-stroke"></circle>'; });
+    CATS.forEach(function (c, i) { var p = polar(rim, slice(i).start); s += '<line x1="0" y1="0" x2="' + p.x + '" y2="' + p.y + '" stroke="#2b2a26" stroke-opacity="0.12" stroke-width="1" vector-effect="non-scaling-stroke"></line>'; });
+    RINGS.forEach(function (r) { s += '<circle r="' + r.band[1] + '" fill="none" stroke="#2b2a26" stroke-opacity="' + GRID_OPACITY[r.key] + '" stroke-width="' + (r.key === 'notseen' ? 1.6 : 1) + '" vector-effect="non-scaling-stroke"></circle>'; });
     s += '<g data-dots></g>';
     s += '<g class="hidden lg:block">';
     CATS.forEach(function (c, i) {
       var p = polar(535, slice(i).center), words = c.label.split(' ');
-      s += '<text x="' + p.x + '" y="' + (p.y - (words.length - 1) * 26 / 2) + '" text-anchor="middle" font-size="22" letter-spacing="3" fill="#111111" fill-opacity="0.8" stroke="#FCFCFF" stroke-opacity="0.9" stroke-width="10" paint-order="stroke" style="font-family: &quot;JetBrains Mono&quot;, ui-monospace, monospace; font-weight: 500;">';
+      s += '<text x="' + p.x + '" y="' + (p.y - (words.length - 1) * 26 / 2) + '" text-anchor="middle" font-size="22" letter-spacing="3" fill="#2b2a26" fill-opacity="0.8" stroke="#F0E8D5" stroke-opacity="0.9" stroke-width="10" paint-order="stroke" style="font-family: &quot;JetBrains Mono&quot;, ui-monospace, monospace; font-weight: 500;">';
       words.forEach(function (w, wi) { s += '<tspan x="' + p.x + '" dy="' + (wi === 0 ? 0 : 26) + '">' + esc(w) + '</tspan>'; });
       s += '</text>';
     });
-    s += '</g><circle r="9" fill="#111111"></circle>';
-    s += '<line x1="-19" y1="0" x2="19" y2="0" stroke="#111111" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
-    s += '<line x1="0" y1="-19" x2="0" y2="19" stroke="#111111" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
+    s += '</g><circle r="9" fill="#2b2a26"></circle>';
+    s += '<line x1="-19" y1="0" x2="19" y2="0" stroke="#2b2a26" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
+    s += '<line x1="0" y1="-19" x2="0" y2="19" stroke="#2b2a26" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke"></line>';
     return s;
   }
 

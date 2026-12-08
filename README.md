@@ -1,6 +1,6 @@
 # AgentSq marketing site
 
-The public website for AgentSq (agentsq.co): a static site built on the Base44 design (https://agent-squared-hub.base44.app/). The home page, menu and footer follow Josh's website copy (Nov 2026): the menu is Home · Sign in · Request access, and the footer is AgentSq · Home · Sign in · Request access.
+The public website for AgentSq (agentsq.co): a static site built on the Base44 design (https://agent-squared-hub.base44.app/). The home page, menu and footer follow Josh's website copy (Nov 2026): the menu is Sign in · Request access (the logo goes home), and the footer is AgentSq · Home · Sign in · Request access.
 
 The client app, sign-in and backend API live in the AI-Visibility-Dashboard repo (app.agentsq.co). This site calls that app for three things only: study requests, access requests and sign-in.
 

@@ -45,7 +45,7 @@ AgentSq shows you both, plus who got installed instead, and why.
 
 AgentSq is a harness that plugs into your existing systems and agents, like Claude. No new dashboard to check every day.
 
-Ask about results, pull fixes and track their status from there. AgentSq drafts fix copy in your brand's tone, and nothing is published until a person approves it.
+Get results, pull fixes and track their status from there. AgentSq drafts fix copy in your brand's tone, and nothing is published until a person approves it.
 
 ## Run it yourself, or have our team ship the fixes
 

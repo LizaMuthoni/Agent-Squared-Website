@@ -5,6 +5,7 @@
  *   - category radar: reveal on 20% visibility (sweep + staggered dot pop-in),
  *     scroll parallax (+/-17px), ring hover/select, "View as" brand switch
  *   - FAQ accordion (single, collapsible, animated height)
+ *   - harness replay: the Claude Code session on the home page plays once in view
  *   - header mobile menu (kept from the original site)
  *   - study and request-access forms, app links
  */
@@ -293,6 +294,63 @@
     });
   }
 
+  /* ---------------------------------------------------- harness replay */
+  /* Home: the Claude Code session under "How we're different" (TL-21). The transcript is already in the
+     page; this types the prompt and shows each step once the box is 35% in view, then offers Replay.
+     Under prefers-reduced-motion (or without IntersectionObserver) it stays static. */
+  function initHarness() {
+    var root = document.querySelector('[data-harness]');
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
+    var replay = root.querySelector('[data-harness-replay]');
+    var target = root.querySelector('[data-type]');
+    var full = target.textContent;
+    var timers = [];
+
+    // The ghost keeps the prompt's size, the typed copy is drawn over it, and screen readers get the full text.
+    target.textContent = '';
+    target.className = 'harness__typed-wrap';
+    var ghost = document.createElement('span'), typed = document.createElement('span'), sr = document.createElement('span');
+    ghost.className = 'harness__ghost'; ghost.textContent = full; ghost.setAttribute('aria-hidden', 'true');
+    typed.className = 'harness__typed'; typed.setAttribute('aria-hidden', 'true');
+    sr.className = 'sr-only'; sr.textContent = full;
+    target.appendChild(ghost); target.appendChild(typed); target.appendChild(sr);
+
+    function at(ms, fn) { timers.push(window.setTimeout(fn, ms)); }
+    function show(step) { return function () { step.classList.add('is-shown'); }; }
+    function typeTo(n) { return function () { typed.textContent = full.slice(0, n); }; }
+
+    function play() {
+      timers.forEach(window.clearTimeout);
+      timers = [];
+      replay.hidden = true;
+      steps.forEach(function (s) { s.classList.remove('is-shown'); });
+      typed.textContent = '';
+      steps[0].classList.add('is-shown');
+      root.classList.add('is-typing');
+      var t = 400;
+      for (var i = 1; i <= full.length; i += 1) at(t + i * 28, typeTo(i));
+      t += full.length * 28 + 300;
+      at(t, function () { root.classList.remove('is-typing'); });
+      for (var k = 1; k < steps.length; k += 1) {
+        t += k === 1 ? 500 : 1000;
+        at(t, show(steps[k]));
+      }
+      at(t + 700, function () { replay.hidden = false; });
+    }
+
+    root.classList.add('is-armed');
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      play();
+    }, { threshold: 0.35 });
+    io.observe(root);
+    replay.addEventListener('click', play);
+  }
+
   /* ------------------------------------------------------- header menu */
   function initHeader() {
     var header = document.querySelector('[data-site-header]');
@@ -491,6 +549,7 @@
   initHeader();
   initRadarSection();
   initAccordion();
+  initHarness();
   initStudyForm();
   initAccessForm();
   initAppLinks();

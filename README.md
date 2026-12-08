@@ -11,6 +11,9 @@ site/
   index.html              Home (Josh's copy)
   request-access/         The Request access form
   signin/                 Forwards to the app's sign-in page
+  404.html                Shown for any unknown address (wrangler.jsonc: not_found_handling); absolute paths
+  index.md                The home page in Markdown, for agents   } keep in step with index.html: same
+  llms.txt                Plain-text summary for agents (llmstxt.org) } words, no new claims (TL-24)
   icon.svg
   og-image.png            The image shown when a link to the site is shared (1200x630)
   robots.txt, sitemap.xml For search engines; the sitemap lists the pages in the menu
@@ -29,6 +32,9 @@ wrangler.jsonc            Worker config (name, entry point, assets, observabilit
 ```
 
 ## Search and link previews
+
+For agents (TL-24): `llms.txt` and `index.md` repeat the home page's own words, the home page carries structured data (Organization, WebSite and the FAQ, word for word), and `robots.txt` points agents to both files. When the home page copy changes, update `index.md`, `llms.txt` and the FAQ structured data with it.
+
 
 Every page has a canonical URL, Open Graph tags and a Twitter card pointing at `https://agentsq.co`. These are the only absolute URLs in the site, so a staging copy shares links to production. `signin/` is marked `noindex` because it only forwards to the app. To change the share image, edit `docs/og-image.svg` and run `rsvg-convert -w 1200 -h 630 docs/og-image.svg -o site/og-image.png`.
 

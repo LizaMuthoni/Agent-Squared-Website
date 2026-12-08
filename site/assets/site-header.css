@@ -1,4 +1,4 @@
-/* Site header: the original nav bar, with Josh's menu (Nov 2026): Home · Sign in · [Request access].
+/* Site header: the original nav bar, with Josh's menu (Nov 2026): Sign in · [Request access]; the logo goes home.
    Values mirror the computed styles of the previous build (theme overrides included).
    Colours are the design tokens from docs/DESIGN-TOKENS.md. Rules that colour links are written
    as ".site-header .x" so they outrank ".site-header a{color:inherit}" below without !important. */
@@ -36,7 +36,7 @@
 @media (min-width:768px){
   .site-header__bar{padding:0 40px}
 }
-/* Full nav from 768px: the brand and the three items (Home, Sign in, Request access) fit a tablet width;
+/* Full nav from 768px: the brand and the two items (Sign in, Request access) fit a tablet width;
    phones use the Menu button. */
 @media (min-width:768px){
   .site-header__links,.site-header__actions{display:flex}

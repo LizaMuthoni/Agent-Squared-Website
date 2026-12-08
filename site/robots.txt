@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# For AI agents: a plain-text summary of AgentSq is at https://agentsq.co/llms.txt
+# and the home page in Markdown is at https://agentsq.co/index.md
+
 Sitemap: https://agentsq.co/sitemap.xml

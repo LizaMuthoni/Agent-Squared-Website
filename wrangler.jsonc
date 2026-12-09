@@ -5,6 +5,10 @@
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
   "workers_dev": false,
+  "routes": [
+    { "pattern": "agentsq.co/*", "zone_id": "c3f626e58caa9bad6696bcae95133fd2" },
+    { "pattern": "www.agentsq.co/*", "zone_id": "c3f626e58caa9bad6696bcae95133fd2" }
+  ],
   "observability": {
     "logs": {
       "enabled": true,
@@ -24,6 +28,8 @@
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": true,
+    // Unknown addresses get site/404.html with a 404 status (TL-24).
+    "not_found_handling": "404-page"
   }
 }

@@ -1,0 +1,34 @@
+# AgentSq
+
+> AgentSq makes sure autonomous coding agents install your product for the use cases that matter. It shows what the agents choose, why, and what to change so they choose you.
+
+When a builder prompts a new build in a coding agent such as Claude Code, the agent works out what the build needs, chooses a product and installs it before it writes the code. There's no shortlist and no human in the loop. AgentSq measures that choice: whether you were installed or only considered, who was installed instead, and what made the agent choose them. Our team then ships what's missing in your product, GitHub, MCP servers and docs, so you're chosen in future builds.
+
+How it works:
+
+1. Build: a builder prompts a new build, the way a developer would type it into a coding agent.
+2. Analyse: we follow the process that comes next: what the agent searched, read and weighed.
+3. Score: whether you were installed, or only considered.
+4. Fix: we help build what's missing in your product, GitHub, MCPs and docs, so you're chosen in future builds.
+
+What you get: where your product is installed, where it's only considered, and where it's missing; who gets installed instead, and what made the agent choose them; and a ranked fix list of what to build or change, where and why.
+
+How AgentSq is different: done-for-you implementation (our team ships the MCP servers, repos, docs and quick starts that get you installed); it runs inside Claude Code rather than as another dashboard; agent-ready docs; and GEO (AI search visibility) included at no extra cost.
+
+## Pages
+
+- [Home](https://agentsq.co/): what AgentSq does, how it works and what you get
+- [Home in Markdown](https://agentsq.co/index.md): the same page as plain Markdown, for agents
+- [Request access](https://app.agentsq.co/request-access): tell us who you are; a person reads every request and we reply within 3 working days
+- [Get a sample report](https://app.agentsq.co/request-access?want=sample-report): builder prompts, three builds, one report
+- [Sign in](https://app.agentsq.co/signin): the AgentSq app for existing clients
+
+## Short answers
+
+- What is agent-to-agent decision-making? More and more software is built by coding agents. When a builder prompts a new build, the agent decides which products the build needs and installs them, with no person choosing from a list. Agent-to-agent decision-making is that choice: one agent picking another company's product, API or tool. AgentSq is built to measure it and to help you win it.
+- How is it different from GEO? GEO tracks whether an AI assistant mentions you when a person asks it a question. AgentSq measures installs, not recommendations: what a coding agent actually installs during a real build, why it chose that product, and what to change so it chooses you. GEO is included at no extra cost.
+- Why does it matter today? Coding agents are writing a growing share of new software, and they choose the tools while they build. If an agent considers your product but installs another, you lose that developer before they ever reach your site, and no analytics tool shows it. The choices agents make now become the defaults in future builds.
+
+## Optional
+
+- [Sitemap](https://agentsq.co/sitemap.xml)

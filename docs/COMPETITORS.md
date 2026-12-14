@@ -12,7 +12,7 @@ Coding-agent companies:
 |---|---|---|---|---|---|
 | Site | agentsq.co | withgauge.com | armature.tech | lightsage.com | promptingcompany.com |
 | Measures what coding agents install | Yes, in our own runs (the agent's plan, until J-09 measures real installs) | Yes: "install rate" | Yes: a "pick" is an install wired into the repo | No: recommendations and task completion | No: says no vendor can; counts SDK picks in shipped code in its studies |
-| Coding agents covered | Claude Code, Codex, Gemini CLI, Cursor (in the app; balanced real runs are still J-14) | Claude Code, Codex, OpenCode, Pi, Antigravity | Claude Code, Codex, Cursor, OpenCode | 12, incl. Claude Code, Codex, Cursor, Copilot, Antigravity | 8, incl. Claude Code, Codex, Gemini CLI, Cursor CLI (White-glove plan and up) |
+| Coding agents covered | Claude Code, Codex, Gemini CLI (balanced real runs are still J-14; no Cursor runner yet) | Claude Code, Codex, OpenCode, Pi, Antigravity | Claude Code, Codex, Cursor, OpenCode | 12, incl. Claude Code, Codex, Cursor, Copilot, Antigravity | 8, incl. Claude Code, Codex, Gemini CLI, Cursor CLI (White-glove plan and up) |
 | Gemini CLI | In the app's agent list (J-14) | Not listed | Only in MCP usage analytics | Not listed | Yes |
 | AI answer engines (GEO) | Included | Separate product (Gauge Chat) | Not stated | 7 included | 6 included |
 | Who ships the fixes | Our team ships them, on your site and off it | You, from drafted diffs; specialist on Enterprise | A growth engineer drafts, you review and publish | Auto-drafted PRs; optional managed add-on | Managed tier writes content; no page says they ship code, MCP servers or repos |

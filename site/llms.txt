@@ -1,6 +1,6 @@
 # AgentSq
 
-> AgentSq makes sure autonomous coding agents install your product for the use cases that matter. It shows what the agents choose, why, and what to change so they choose you.
+> AgentSq makes sure autonomous coding agents install your product for the scenarios that matter. It shows what the agents choose, why, and what to change so they choose you.
 
 When a builder prompts a new build in a coding agent such as Claude Code, the agent works out what the build needs, chooses a product and installs it before it writes the code. There's no shortlist and no human in the loop. AgentSq measures that choice: whether you were installed or only considered, who was installed instead, and what made the agent choose them. Our team then ships what's missing in your product, GitHub, MCP servers and docs, so you're chosen in future builds.
 

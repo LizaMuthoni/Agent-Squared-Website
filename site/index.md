@@ -1,6 +1,6 @@
 # Coding agents can name you, but do they install you?
 
-AgentSq makes sure autonomous coding agents install your product for the use cases that matter. We show what they choose, why, and what to change so they choose you.
+AgentSq makes sure autonomous coding agents install your product for the scenarios that matter. We show what they choose, why, and what to change so they choose you.
 
 - [Request access](https://app.agentsq.co/request-access)
 - [Get a sample report](https://app.agentsq.co/request-access?want=sample-report): builder prompts, three builds, one report.
